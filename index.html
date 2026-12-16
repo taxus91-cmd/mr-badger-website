@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Badger | Italian Coffee Expert — Wien</title>
+    <meta name="description" content="Jede Kapsel birgt die Leidenschaft und Expertise italienischer Röstmeister. Authentischer italienischer Espresso-Genuss auf Knopfdruck — direkt aus Wien.">
+
+    <!-- Official Brand Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg">
+    <link rel="icon" type="image/png" href="assets/logos/favicon.png">
+
+    <!-- Local Brand Fonts (Gambarino & Be Vietnam Pro from Logokit) + Script Fallback for Manteman -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Satisfy&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: '#78211C',
+                        coffee: '#370D05',
+                        cream: '#E2D3BA',
+                        latte: '#FFF4E5',
+                    },
+                    fontFamily: {
+                        serif: ['Gambarino', 'Georgia', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+                        script: ['Manteman', 'Satisfy', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Official Brand Font: Gambarino (from Logokit) */
+        @font-face {
+            font-family: 'Gambarino';
+            src: url('assets/fonts/Gambarino-Regular.woff2') format('woff2'),
+                 url('assets/fonts/Gambarino-Regular.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Official Brand Font: Be Vietnam Pro (from Logokit) */
+        @font-face {
+            font-family: 'Be Vietnam Pro';
+            src: url('assets/fonts/BeVietnamPro-Variable.woff2') format('woff2');
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Be Vietnam Pro';
+            src: url('assets/fonts/BeVietnamPro-VariableItalic.woff2') format('woff2');
+            font-weight: 100 900;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        :root {
+            --burgundy: #78211C;
+            --coffee: #370D05;
+            --cream: #E2D3BA;
+            --latte: #FFF4E5;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+            background-color: var(--latte);
+            color: var(--coffee);
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Gambarino', Georgia, serif;
+            font-weight: 400;
+        }
+
+        .font-script {
+            font-family: 'Manteman', 'Satisfy', cursive;
+        }
+
+        /* Olivadis-inspired signature arch crop */
+        .arch-frame {
+            border-radius: 9999px 9999px 24px 24px;
+        }
+
+        /* Subtle custom scrollbar in brand colors */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--latte);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--burgundy);
+            border-radius: 4px;
+        }
+
+        /* Smooth FAQ accordion */
+        .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s ease;
+        }
+        .faq-item.open .faq-answer {
+            grid-template-rows: 1fr;
+        }
+        .faq-answer > div {
+            min-height: 0;
+            overflow: hidden;
+        }
+        .faq-item:not(.open) .faq-answer > div {
+            padding-bottom: 0;
+        }
+    </style>
+</head>
+<body class="bg-latte text-coffee antialiased selection:bg-burgundy selection:text-latte">
+
+    <!-- ===================================================================== -->
+    <!-- STICKY TOP ANNOUNCEMENT & BATCH BAR (Olivadis-inspired urgency bar)   -->
+    <!-- ===================================================================== -->
+    <div class="sticky top-0 z-50 bg-coffee text-latte border-b border-cream/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
+            <!-- Left: Official Cream Logomark (contoured for dark background per Brand Guide p.4) -->
+            <a href="#" class="hidden sm:flex items-center shrink-0" aria-label="Mr. Badger Startseite">
+                <img src="assets/logos/logomark-cream.svg" alt="Mr. Badger Logomark" class="h-8 w-auto">
+            </a>
+
+            <!-- Center: Shipping + Live Roast Batch Indicator -->
+            <div class="flex-1 flex flex-col items-center text-center gap-1">
+                <p class="text-[11px] sm:text-xs font-medium tracking-wide text-latte/95">
+                    Frische Röstung aus Italien &nbsp;·&nbsp; <span class="text-cream font-semibold">Kostenloser Versand in Österreich ab 49 €</span>
+                </p>
+                <div class="flex items-center justify-center gap-2.5 w-full max-w-md">
+                    <span class="text-[10px] sm:text-[11px] text-cream/85 whitespace-nowrap">Aktuelle Röstcharge:</span>
+                    <div class="w-24 sm:w-36 h-1.5 bg-latte/15 rounded-full overflow-hidden">
+                        <div id="batch-progress" class="h-full bg-cream rounded-full transition-all duration-1000" style="width: 84%;"></div>
+                    </div>
+                    <span id="batch-pct" class="text-[10px] sm:text-[11px] font-bold text-latte whitespace-nowrap">84% vergriffen</span>
+                </div>
+            </div>
+
+            <!-- Right: Quick Cart Trigger on mobile/desktop -->
+            <button onclick="toggleCartDrawer()" class="relative flex items-center gap-2 bg-burgundy hover:bg-burgundy/90 text-latte text-xs font-semibold px-3.5 py-2 rounded-full transition shrink-0">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="hidden md:inline">Warenkorb</span>
+                <span id="cart-badge" class="bg-latte text-coffee text-[11px] font-bold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center">0</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CLEAN MINIMAL NAVIGATION HEADER (Latte bg + Official Primary Logo)    -->
+    <!-- ===================================================================== -->
+    <header class="bg-latte/95 backdrop-blur-md border-b border-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-6">
+            <!-- Mobile Menu Button -->
+            <button onclick="toggleMobileMenu()" class="lg:hidden text-coffee hover:text-burgundy text-xl p-2" aria-label="Menü öffnen">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Official Primary Logo (Burgundy on bright Latte background per Brand Guide p.3-4) -->
+            <a href="#" class="flex items-center shrink-0" aria-label="Mr. Badger — Italian Coffee Expert">
+                <img src="assets/logos/primary-burgundy.svg" alt="Mr. Badger Italian Coffee Expert Primary Logo" class="h-14 sm:h-16 w-auto">
+            </a>
+
+            <!-- Clean Minimal Navigation -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-coffee/85">
+                <a href="#genussvorrat" class="hover:text-burgundy transition-colors">Genuss-Pakete</a>
+                <a href="#shop" class="hover:text-burgundy transition-colors">Kollektion</a>
+                <a href="#roestung" class="hover:text-burgundy transition-colors">Unsere Röstung</a>
+                <a href="#stempelkarte" class="hover:text-burgundy transition-colors">Stempelkarte</a>
+                <a href="#vergleich" class="hover:text-burgundy transition-colors">Warum Mr. Badger</a>
+                <a href="#faq" class="hover:text-burgundy transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Right Utilities -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleSearch()" class="text-coffee/80 hover:text-burgundy p-2 text-base transition-colors" aria-label="Suche">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <a href="#genussvorrat" class="hidden sm:inline-flex items-center gap-2 bg-burgundy hover:bg-coffee text-latte text-xs font-semibold tracking-wide uppercase px-5 py-2.5 rounded-full transition-colors">
+                    <span>Jetzt bestellen</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- HERO SECTION (Olivadis asymmetric 2-column split + arch focal photo)  -->
+    <!-- ===================================================================== -->
+    <section class="relative overflow-hidden bg-latte pt-10 pb-20 lg:pt-16 lg:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+                <!-- Left Column: Copy, CTA & Embedded Trust Card -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2.5 bg-cream/60 text-burgundy px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-[0.14em] uppercase border border-cream">
+                        <span>Italian Coffee Expert</span>
+                        <span class="w-1 h-1 rounded-full bg-burgundy"></span>
+                        <span>Wien</span>
+                    </div>
+
+                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-[68px] text-coffee leading-[1.03] tracking-tight">
+                        Love at<br>
+                        first <span class="font-script text-burgundy text-6xl sm:text-7xl lg:text-[78px] font-normal ml-1">sip.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-coffee/80 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        Jede Kapsel birgt die Leidenschaft und Expertise italienischer Röstmeister und bietet dir den perfekten Espresso auf Knopfdruck – ein kleines Stück Bella Italia für zuhause.
+                    </p>
+
+                    <!-- Primary Pill CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-1">
+                        <a href="#genussvorrat" class="w-full sm:w-auto bg-burgundy hover:bg-coffee text-latte font-semibold text-sm tracking-wide uppercase px-8 py-4 rounded-full shadow-lg shadow-burgundy/20 transition-all flex items-center justify-center gap-3">
+                            <span>Jetzt Vorrat sichern</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                        <a href="#shop" class="w-full sm:w-auto bg-transparent border border-coffee/30 hover:border-burgundy hover:text-burgundy text-coffee font-medium text-sm px-7 py-4 rounded-full transition-all flex items-center justify-center">
+                            Alle Sorten ansehen
+                        </a>
+                    </div>
+
+                    <!-- Olivadis-inspired Embedded Status & USP Card -->
+                    <div class="bg-white/90 rounded-2xl p-5 sm:p-6 border border-cream shadow-sm text-left max-w-xl mx-auto lg:mx-0 mt-4">
+                        <div class="flex items-start justify-between gap-4 pb-4 border-b border-cream/80">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-burgundy mb-1">
+                                    Update aus unserer Rösterei
+                                </p>
+                                <p class="text-sm text-coffee/85 leading-snug">
+                                    Unsere frische Röstcharge ist abgefüllt! Versand direkt aus Wien in <strong class="font-semibold text-coffee">1–3 Werktagen</strong>.
+                                </p>
+                            </div>
+                            <img src="assets/keyvisuals/badger-02-coffee.svg" alt="Mr. Badger mit Espressotasse" class="w-14 h-14 object-contain shrink-0">
+                        </div>
+
+                        <ul class="py-4 space-y-2.5 text-xs font-semibold tracking-wide uppercase text-coffee/90">
+                            <li class="flex items-center gap-3">
+                                <span class="w-5 h-5 rounded-full bg-burgundy/10 text-burgundy flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-check text-[10px]"></i>
+                                </span>
+                                <span>100% Italienische Röstkunst &amp; volle Crema</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-5 h-5 rounded-full bg-burgundy/10 text-burgundy flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-check text-[10px]"></i>
+                                </span>
+                                <span>Nespresso®-kompatible Kapseln &amp; ganze Bohnen</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-5 h-5 rounded-full bg-burgundy/10 text-burgundy flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-check text-[10px]"></i>
+                                </span>
+                                <span>Stempelkarte: Jede 10. Kapsel-Box gratis</span>
+                            </li>
+                        </ul>
+
+                        <div class="pt-3 border-t border-cream/80 flex items-center gap-2.5 text-xs text-coffee/75">
+                            <div class="flex items-center gap-0.5 text-burgundy">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="font-semibold text-coffee">4,9 / 5</span>
+                            <span>·</span>
+                            <span>420+ verifizierte Kaffeeliebhaber in Österreich</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Olivadis-style Arch-Cropped Aesthetic Photo + Brand Keyvisual -->
+                <div class="lg:col-span-6 relative flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-[460px]">
+                        <!-- Subtle Cream arch backdrop -->
+                        <div class="absolute -inset-3 bg-cream/65 arch-frame translate-x-3 translate-y-3"></div>
+
+                        <!-- Main Arch-Cropped Photo (Signature Photo from Brand Guide p.8 & p.18) -->
+                        <div class="relative arch-frame overflow-hidden border-4 border-latte shadow-2xl aspect-[4/5] bg-coffee">
+                            <img src="assets/images/snapbythree-my-g6e641CiHFQ-unsplash.jpg"
+                                 alt="Frischer italienischer Espresso von Mr. Badger"
+                                 class="w-full h-full object-cover object-center">
+                            <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-coffee/80 via-coffee/25 to-transparent"></div>
+                            <div class="absolute bottom-5 left-6 right-6 flex items-end justify-between text-latte">
+                                <div>
+                                    <p class="text-[10px] uppercase tracking-[0.2em] text-cream font-semibold">Bella Italia für zuhause</p>
+                                    <p class="font-serif text-xl text-latte mt-0.5">In jedem Schluck Dolce Vita.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Top-Left Official Circle Logo Seal (on clean Latte medallion) -->
+                        <div class="absolute -top-4 -left-4 sm:-left-7 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-latte border border-cream shadow-lg flex items-center justify-center p-2.5">
+                            <img src="assets/logos/circle-burgundy.svg" alt="Mr. Badger Italian Coffee Expert Siegel" class="w-full h-full object-contain">
+                        </div>
+
+                        <!-- Bottom-Right Trademarked Badger on Vespa Keyvisual -->
+                        <div class="absolute -bottom-6 -right-3 sm:-right-7 bg-latte rounded-2xl border border-cream shadow-xl p-3 flex items-center gap-3">
+                            <img src="assets/keyvisuals/badger-vespa-coffee.svg" alt="Mr. Badger auf italienischer Vespa" class="w-20 sm:w-24 h-auto object-contain">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SOCIAL PROOF STRIP (Olivadis Section 1 on dark Coffee Bean Brown)     -->
+    <!-- ===================================================================== -->
+    <section class="bg-coffee text-latte py-14 border-y border-cream/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <p class="text-[11px] uppercase tracking-[0.2em] text-cream/80 font-semibold mb-1.5">Verifizierte Stimmen</p>
+                <h2 class="font-serif text-2xl sm:text-3xl text-latte">Neueste Kundenbewertungen</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <article class="bg-latte text-coffee rounded-2xl p-5 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-full bg-cream text-burgundy font-serif text-base flex items-center justify-center">M</div>
+                                <div>
+                                    <p class="text-xs font-bold text-coffee">Markus K.</p>
+                                    <p class="text-[11px] text-coffee/60">Wien · Verifizierter Kauf</p>
+                                </div>
+                            </div>
+                            <div class="text-burgundy text-[11px]">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-coffee/85 leading-relaxed">
+                            „Endlich Kapseln, die wirklich wie ein Espresso an einer Bar in Mailand schmecken. Die Crema beim Gold Espresso ist unglaublich dicht!“
+                        </p>
+                    </div>
+                    <p class="text-[11px] text-burgundy font-medium mt-3 pt-2.5 border-t border-cream">Mr. Badger Genuss-Vorrat</p>
+                </article>
+
+                <article class="bg-latte text-coffee rounded-2xl p-5 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-full bg-cream text-burgundy font-serif text-base flex items-center justify-center">S</div>
+                                <div>
+                                    <p class="text-xs font-bold text-coffee">Sophie L.</p>
+                                    <p class="text-[11px] text-coffee/60">Graz · Verifizierter Kauf</p>
+                                </div>
+                            </div>
+                            <div class="text-burgundy text-[11px]">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-coffee/85 leading-relaxed">
+                            „Super schneller Versand aus Wien, liebevoll verpackt und die Stempelkarte ist eine richtig charmante Idee. Ristretto Intenso ist unser Favorit.“
+                        </p>
+                    </div>
+                    <p class="text-[11px] text-burgundy font-medium mt-3 pt-2.5 border-t border-cream">Mr. Badger Probier-Set Wien</p>
+                </article>
+
+                <article class="bg-latte text-coffee rounded-2xl p-5 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-full bg-cream text-burgundy font-serif text-base flex items-center justify-center">L</div>
+                                <div>
+                                    <p class="text-xs font-bold text-coffee">Lukas B.</p>
+                                    <p class="text-[11px] text-coffee/60">Salzburg · Verifizierter Kauf</p>
+                                </div>
+                            </div>
+                            <div class="text-burgundy text-[11px]">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-coffee/85 leading-relaxed">
+                            „Kein Vergleich zu den üblichen Supermarkt-Kapseln. Null bitter, schön schokoladig und wunderbar rund – echte Brewmance im Homeoffice.“
+                        </p>
+                    </div>
+                    <p class="text-[11px] text-burgundy font-medium mt-3 pt-2.5 border-t border-cream">Vienna Blend Bio Kapseln</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PRODUCT BLOCK 1: VALUE-ANCHORED BUNDLE (Olivadis Genussvorrat style)  -->
+    <!-- ===================================================================== -->
+    <section id="genussvorrat" class="py-20 lg:py-24 bg-latte">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Left: Offer Breakdown & Price Framing -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-cream/75 text-coffee text-xs font-semibold px-3.5 py-1.5 rounded-full">
+                        <i class="fa-solid fa-truck-fast text-burgundy"></i>
+                        <span>Lieferzeit 1–3 Werktage aus Wien</span>
+                    </div>
+
+                    <div>
+                        <h2 class="font-serif text-4xl sm:text-5xl text-coffee leading-tight">
+                            Mr. Badger <span class="text-burgundy">Genuss-Vorrat</span>
+                        </h2>
+                        <p class="text-sm sm:text-base text-coffee/75 mt-2 leading-relaxed">
+                            Für täglichen Espresso-Genuss, Familien &amp; Büros. Einmal bestellen und wochenlang Bella Italia auf Knopfdruck genießen.
+                        </p>
+                    </div>
+
+                    <!-- Itemized Checklist with GRATIS Pills -->
+                    <ul class="space-y-3 text-sm text-coffee/90">
+                        <li class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded bg-burgundy text-latte flex items-center justify-center text-[10px] mt-0.5 shrink-0"><i class="fa-solid fa-check"></i></span>
+                            <span><strong>6×10 Kapseln Espresso Classico</strong> — ausgewogen, samtige Crema <span class="text-coffee/55">(Wert 29,40 €)</span></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded bg-burgundy text-latte flex items-center justify-center text-[10px] mt-0.5 shrink-0"><i class="fa-solid fa-check"></i></span>
+                            <span><strong>4×10 Kapseln Ristretto Intenso</strong> — dunkle Röstung, Kakaonoten <span class="text-coffee/55">(Wert 20,80 €)</span></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded bg-burgundy text-latte flex items-center justify-center text-[10px] mt-0.5 shrink-0"><i class="fa-solid fa-check"></i></span>
+                            <span><strong>2×10 Kapseln Vienna Blend Bio</strong> — mild &amp; aromatisch <span class="text-coffee/55">(Wert 11,00 €)</span></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded bg-burgundy text-latte flex items-center justify-center text-[10px] mt-0.5 shrink-0"><i class="fa-solid fa-check"></i></span>
+                            <span>
+                                <span class="inline-block bg-burgundy text-latte text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded mr-1.5">Gratis</span>
+                                <strong>Stempelkarte mit 3 Start-Stempeln</strong> &amp; digitale Espresso-Zubereitungstipps <span class="text-coffee/55">(Wert 8,40 €)</span>
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded bg-burgundy text-latte flex items-center justify-center text-[10px] mt-0.5 shrink-0"><i class="fa-solid fa-check"></i></span>
+                            <span>
+                                <span class="inline-block bg-burgundy text-latte text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded mr-1.5">Gratis</span>
+                                <strong>Klimafreundlicher Versand</strong> aus Wien <span class="text-coffee/55">(Wert 4,90 €)</span>
+                            </span>
+                        </li>
+                    </ul>
+
+                    <!-- Price Anchoring Box -->
+                    <div class="bg-white rounded-2xl p-5 border border-cream shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <p class="text-xs text-coffee/60">Einzelwert <span class="line-through">74,50 €</span></p>
+                            <div class="flex items-baseline gap-2.5 mt-0.5">
+                                <span class="font-serif text-4xl text-coffee">54,90 €</span>
+                                <span class="text-xs text-coffee/60">inkl. MwSt. · 0,46 € / Kapsel</span>
+                            </div>
+                        </div>
+                        <span class="inline-flex items-center self-start sm:self-center bg-burgundy text-latte text-xs font-bold px-3.5 py-1.5 rounded-full">
+                            -26% · Du sparst 19,60 €
+                        </span>
+                    </div>
+
+                    <!-- CTA + Rating -->
+                    <div class="space-y-3">
+                        <button onclick="addToCart('Mr. Badger Genuss-Vorrat (120 Kapseln)', 54.90)" class="w-full bg-burgundy hover:bg-coffee text-latte font-semibold text-sm uppercase tracking-wider py-4 px-8 rounded-full shadow-lg shadow-burgundy/20 transition-all flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>In den Warenkorb legen</span>
+                        </button>
+                        <div class="flex items-center justify-center sm:justify-start gap-2 text-xs text-coffee/70">
+                            <span class="text-burgundy"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                            <span>Beliebtestes Paket · 120 Nespresso®-kompatible Kapseln</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Gallery Card -->
+                <div class="lg:col-span-6">
+                    <div class="bg-white rounded-3xl p-4 sm:p-5 border border-cream shadow-md relative">
+                        <!-- Scalloped-feel Burgundy Badge -->
+                        <div class="absolute top-7 right-7 z-10 bg-burgundy text-latte px-3.5 py-2 rounded-full text-xs font-bold shadow-md flex items-center gap-1.5">
+                            <i class="fa-solid fa-gift text-cream"></i>
+                            <span>GRATIS Versand!</span>
+                        </div>
+
+                        <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-cream/40 relative">
+                            <img id="bundle-main-img"
+                                 src="assets/images/kaboompics_small-cups-of-coffee-neutral-aesthetics-30421.jpg"
+                                 alt="Mr. Badger Genuss-Vorrat Espresso"
+                                 class="w-full h-full object-cover transition-opacity duration-300">
+                            <img src="assets/keyvisuals/badger-01-coffee.svg"
+                                 alt="Mr. Badger mit Kaffeebohnen"
+                                 class="absolute bottom-3 left-3 w-16 sm:w-20 h-auto bg-latte/90 rounded-xl p-1.5 border border-cream shadow">
+                        </div>
+
+                        <!-- 4 Interactive Thumbnails -->
+                        <div class="grid grid-cols-4 gap-3 mt-4">
+                            <button onclick="setBundleImage(this, 'assets/images/kaboompics_small-cups-of-coffee-neutral-aesthetics-30421.jpg')" class="bundle-thumb rounded-xl overflow-hidden aspect-square border-2 border-burgundy transition">
+                                <img src="assets/images/kaboompics_small-cups-of-coffee-neutral-aesthetics-30421.jpg" alt="Espresso Tassen" class="w-full h-full object-cover">
+                            </button>
+                            <button onclick="setBundleImage(this, 'assets/images/nathan-dumlao-wl5lJvJhkRM-unsplash.jpg')" class="bundle-thumb rounded-xl overflow-hidden aspect-square border-2 border-transparent hover:border-burgundy/50 transition">
+                                <img src="assets/images/nathan-dumlao-wl5lJvJhkRM-unsplash.jpg" alt="Latte Art" class="w-full h-full object-cover">
+                            </button>
+                            <button onclick="setBundleImage(this, 'assets/images/patryk-gauza-vs0tzSHVcac-unsplash.jpg')" class="bundle-thumb rounded-xl overflow-hidden aspect-square border-2 border-transparent hover:border-burgundy/50 transition">
+                                <img src="assets/images/patryk-gauza-vs0tzSHVcac-unsplash.jpg" alt="Italienische Röstbohnen" class="w-full h-full object-cover">
+                            </button>
+                            <button onclick="setBundleImage(this, 'assets/images/zoe-EDNOk75yQiI-unsplash.jpg')" class="bundle-thumb rounded-xl overflow-hidden aspect-square border-2 border-transparent hover:border-burgundy/50 transition">
+                                <img src="assets/images/zoe-EDNOk75yQiI-unsplash.jpg" alt="Cappuccino auf Holz" class="w-full h-full object-cover">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PRODUCT BLOCK 2: STARTER SET ON CREAM BG (Olivadis 3er Pack rhythm)   -->
+    <!-- ===================================================================== -->
+    <section class="py-20 lg:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Left: Photo Showcase -->
+                <div class="lg:col-span-6 order-2 lg:order-1">
+                    <div class="bg-latte rounded-3xl p-4 sm:p-5 border border-coffee/10 shadow-md relative">
+                        <div class="rounded-2xl overflow-hidden aspect-[4/3] relative">
+                            <img src="assets/images/tabitha-turner-F0Wd4djYvSA-unsplash.jpg"
+                                 alt="Mr. Badger Probier-Set Wien"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-coffee text-latte text-[11px] font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
+                                Ideal zum Kennenlernen
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Offer Details -->
+                <div class="lg:col-span-6 order-1 lg:order-2 space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-latte text-coffee text-xs font-semibold px-3.5 py-1.5 rounded-full">
+                        <i class="fa-solid fa-mug-hot text-burgundy"></i>
+                        <span>4 Sorten · 40 Kapseln</span>
+                    </div>
+
+                    <div>
+                        <h2 class="font-serif text-4xl sm:text-5xl text-coffee leading-tight">
+                            Mr. Badger <span class="text-burgundy">Probier-Set Wien</span>
+                        </h2>
+                        <p class="text-sm sm:text-base text-coffee/80 mt-2 leading-relaxed">
+                            Finde deinen persönlichen Lieblings-Espresso. Alle vier Mr. Badger Charakter-Röstungen vereint in einer liebevoll zusammengestellten Kennenlern-Box.
+                        </p>
+                    </div>
+
+                    <ul class="space-y-2.5 text-sm text-coffee/90">
+                        <li class="flex items-center gap-3">
+                            <span class="w-5 h-5 rounded bg-burgundy text-latte flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                            <span>Je 10 Kapseln: <strong>Classico, Intenso, Vienna Bio &amp; Lungo</strong></span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-5 h-5 rounded bg-burgundy text-latte flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                            <span>
+                                <span class="inline-block bg-burgundy text-latte text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded mr-1.5">Gratis</span>
+                                <strong>Mr. Badger Stempelkarte</strong> (10. Box gratis)
+                            </span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-5 h-5 rounded bg-burgundy text-latte flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-check"></i></span>
+                            <span>100% kompatibel mit Nespresso® Original Maschinen</span>
+                        </li>
+                    </ul>
+
+                    <div class="bg-latte rounded-2xl p-5 border border-coffee/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <p class="text-xs text-coffee/60">Einzelwert <span class="line-through">24,90 €</span></p>
+                            <div class="flex items-baseline gap-2.5 mt-0.5">
+                                <span class="font-serif text-4xl text-coffee">18,90 €</span>
+                                <span class="text-xs text-coffee/60">inkl. MwSt.</span>
+                            </div>
+                        </div>
+                        <span class="inline-flex items-center self-start sm:self-center bg-coffee text-latte text-xs font-bold px-3.5 py-1.5 rounded-full">
+                            -24% · Du sparst 6,00 €
+                        </span>
+                    </div>
+
+                    <button onclick="addToCart('Mr. Badger Probier-Set Wien (40 Kapseln)', 18.90)" class="w-full bg-coffee hover:bg-burgundy text-latte font-semibold text-sm uppercase tracking-wider py-4 px-8 rounded-full shadow-lg transition-all flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Probier-Set in den Warenkorb</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FULL FILTERABLE SHOP COLLECTION (Latte Background)                    -->
+    <!-- ===================================================================== -->
+    <section id="shop" class="py-20 lg:py-24 bg-latte">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-burgundy text-xs font-bold uppercase tracking-[0.18em]">Online Shop Wien</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-coffee mt-2">Unsere Kaffeekollektion</h2>
+                    <p class="text-sm text-coffee/75 mt-2 max-w-lg">Hauseigene Mr. Badger Kapseln sowie handverlesene ganze Bohnen befreundeter italienischer Partner-Röstereien.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 bg-cream/65 p-1.5 rounded-full border border-cream">
+                    <button onclick="filterProducts('all', this)" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-burgundy text-latte transition shadow-sm">Alle</button>
+                    <button onclick="filterProducts('Kapseln', this)" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold text-coffee hover:bg-burgundy hover:text-latte transition">Eigene Kapseln</button>
+                    <button onclick="filterProducts('Partner', this)" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold text-coffee hover:bg-burgundy hover:text-latte transition">Partner-Kaffees</button>
+                    <button onclick="filterProducts('Probier-Set', this)" class="filter-btn px-5 py-2 rounded-full text-xs font-semibold text-coffee hover:bg-burgundy hover:text-latte transition">Probier-Sets</button>
+                </div>
+            </div>
+
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ORIGIN & AUTHENTICITY TRIO (Olivadis "Direkt vom Hain" 3 photo cards) -->
+    <!-- ===================================================================== -->
+    <section class="py-20 lg:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-2">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-burgundy">Italienische Kaffeekultur</p>
+                <h2 class="font-serif text-4xl sm:text-5xl text-coffee leading-tight">
+                    Nicht einfach Kaffee.<br>
+                    <span class="font-script text-burgundy text-5xl sm:text-6xl">Brewmance.</span>
+                </h2>
+                <p class="text-sm sm:text-base text-coffee/80 pt-1">
+                    Elegante Röstungen mit Charakter, inspiriert von den besten Espressobars zwischen Mailand, Neapel und Wien.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-md group">
+                    <img src="assets/images/patryk-gauza-vs0tzSHVcac-unsplash.jpg" alt="Italienische Trommelröstung" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-coffee/90 via-coffee/25 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6 text-latte">
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-cream font-semibold">Tradition &amp; Handwerk</span>
+                        <h3 class="font-serif text-2xl mt-1">Italienische Röstmeister</h3>
+                        <p class="text-xs text-latte/80 mt-1.5 leading-relaxed">Schonende Trommelröstung in kleinen Chargen für volle Aromatiefe ohne Bitterstoffe.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-md group">
+                    <img src="assets/images/nathan-dumlao-wl5lJvJhkRM-unsplash.jpg" alt="Samtige Crema und Latte Art" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-coffee/90 via-coffee/25 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6 text-latte">
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-cream font-semibold">Auf Knopfdruck</span>
+                        <h3 class="font-serif text-2xl mt-1">Barista-Crema zuhause</h3>
+                        <p class="text-xs text-latte/80 mt-1.5 leading-relaxed">Aroma-versiegelte Kapseln bewahren den Duft frisch gemahlener Bohnen bis zur Tasse.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-md group">
+                    <img src="assets/images/nathan-dumlao-71u2fOofI-U-unsplash.jpg" alt="Kaffeegenuss in Wien" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-coffee/90 via-coffee/25 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6 text-latte">
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-cream font-semibold">Wien Zentrale</span>
+                        <h3 class="font-serif text-2xl mt-1">Kuratiert in Wien</h3>
+                        <p class="text-xs text-latte/80 mt-1.5 leading-relaxed">Schneller, persönlicher Versand direkt aus dem 7. Bezirk an deine Haustür.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE JOURNEY (Olivadis "Unsere Lieferkette" on Coffee Brown)   -->
+    <!-- ===================================================================== -->
+    <section id="roestung" class="py-20 lg:py-28 bg-coffee text-latte">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-14 space-y-2">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-cream">Unsere Lieferkette</p>
+                <h2 class="font-serif text-4xl sm:text-5xl text-latte leading-tight">
+                    Vom italienischen Röstmeister bis in deine Tasse.
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                <!-- Left Sticky Visual Card -->
+                <div class="lg:col-span-5 lg:sticky lg:top-28">
+                    <div class="bg-burgundy/35 border border-cream/20 rounded-3xl p-4 sm:p-5">
+                        <div class="relative rounded-2xl overflow-hidden aspect-[4/4.5] bg-coffee">
+                            <img id="journey-img"
+                                 src="assets/images/patryk-gauza-vs0tzSHVcac-unsplash.jpg"
+                                 alt="Röstprozess"
+                                 class="w-full h-full object-cover transition-opacity duration-300">
+                            <div class="absolute inset-0 bg-gradient-to-t from-coffee/85 via-transparent to-coffee/30"></div>
+
+                            <!-- Location Pill & Counter -->
+                            <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+                                <span id="journey-loc" class="bg-coffee/80 backdrop-blur-sm text-cream text-[11px] font-semibold px-3 py-1 rounded-full border border-cream/20">
+                                    <i class="fa-solid fa-location-dot mr-1.5"></i>Norditalien
+                                </span>
+                                <span id="journey-count" class="bg-latte text-coffee text-xs font-bold px-3 py-1 rounded-full">01 / 05</span>
+                            </div>
+
+                            <!-- Bottom Caption + Vespa Keyvisual in Cream -->
+                            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                                <div>
+                                    <p id="journey-stage-label" class="text-[10px] uppercase tracking-[0.2em] text-cream font-semibold">Schritt 01</p>
+                                    <p id="journey-stage-title" class="font-serif text-xl text-latte">Auswahl der Rohbohnen</p>
+                                </div>
+                                <img src="assets/keyvisuals/badger-vespa-cream.svg" alt="Mr. Badger Vespa" class="w-16 h-auto shrink-0 opacity-95">
+                            </div>
+                        </div>
+
+                        <!-- 5-Stage Progress Bar -->
+                        <div class="grid grid-cols-5 gap-1.5 mt-4">
+                            <button onclick="setJourneyStep(0)" class="journey-bar h-1.5 rounded-full bg-cream transition-all" aria-label="Schritt 1"></button>
+                            <button onclick="setJourneyStep(1)" class="journey-bar h-1.5 rounded-full bg-cream/25 transition-all" aria-label="Schritt 2"></button>
+                            <button onclick="setJourneyStep(2)" class="journey-bar h-1.5 rounded-full bg-cream/25 transition-all" aria-label="Schritt 3"></button>
+                            <button onclick="setJourneyStep(3)" class="journey-bar h-1.5 rounded-full bg-cream/25 transition-all" aria-label="Schritt 4"></button>
+                            <button onclick="setJourneyStep(4)" class="journey-bar h-1.5 rounded-full bg-cream/25 transition-all" aria-label="Schritt 5"></button>
+                        </div>
+                        <div class="flex justify-between text-[9px] uppercase tracking-wider text-cream/70 mt-2 font-semibold">
+                            <span>Auswahl</span>
+                            <span>Röstung</span>
+                            <span>Kapsel</span>
+                            <span>Wien</span>
+                            <span>Genuss</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Numbered Chapters -->
+                <div class="lg:col-span-7 border-l border-cream/20 pl-6 sm:pl-10 space-y-6">
+                    <div onclick="setJourneyStep(0)" class="journey-step cursor-pointer p-5 rounded-2xl bg-latte/10 border border-cream/25 transition-all">
+                        <span class="text-xs font-bold tracking-[0.2em] text-cream uppercase">01 · Auswahl</span>
+                        <h3 class="font-serif text-2xl text-latte mt-1">Handverlesene Arabica- &amp; Robusta-Bohnen</h3>
+                        <p class="text-sm text-latte/75 mt-2 leading-relaxed">
+                            Jede Mr. Badger Mischung beginnt mit sorgfältig selektierten Rohkaffees aus den besten Anbaugebieten. Nur reife Bohnen mit ausgewogener Süße schaffen es in unsere Trommel.
+                        </p>
+                    </div>
+
+                    <div onclick="setJourneyStep(1)" class="journey-step cursor-pointer p-5 rounded-2xl bg-transparent hover:bg-latte/5 border border-transparent transition-all">
+                        <span class="text-xs font-bold tracking-[0.2em] text-cream/70 uppercase">02 · Trommelröstung</span>
+                        <h3 class="font-serif text-2xl text-latte mt-1">Langsam geröstet in Italien</h3>
+                        <p class="text-sm text-latte/75 mt-2 leading-relaxed">
+                            Statt industrieller 2-Minuten-Heißluft setzen unsere italienischen Röstmeister auf 18 Minuten schonende Trommelröstung. So entwickeln sich feine Noten von dunkler Schokolade und gerösteter Haselnuss.
+                        </p>
+                    </div>
+
+                    <div onclick="setJourneyStep(2)" class="journey-step cursor-pointer p-5 rounded-2xl bg-transparent hover:bg-latte/5 border border-transparent transition-all">
+                        <span class="text-xs font-bold tracking-[0.2em] text-cream/70 uppercase">03 · Aromaschutz</span>
+                        <h3 class="font-serif text-2xl text-latte mt-1">Frisch vermahlen &amp; versiegelt</h3>
+                        <p class="text-sm text-latte/75 mt-2 leading-relaxed">
+                            Unmittelbar nach dem Ausgasen wird der Kaffee präzise für den perfekten Extraktionsdruck vermahlen und luftdicht in Nespresso®-kompatible Kapseln versiegelt.
+                        </p>
+                    </div>
+
+                    <div onclick="setJourneyStep(3)" class="journey-step cursor-pointer p-5 rounded-2xl bg-transparent hover:bg-latte/5 border border-transparent transition-all">
+                        <span class="text-xs font-bold tracking-[0.2em] text-cream/70 uppercase">04 · Wien Studio</span>
+                        <h3 class="font-serif text-2xl text-latte mt-1">Liebevoll verpackt in der Neubaugasse</h3>
+                        <p class="text-sm text-latte/75 mt-2 leading-relaxed">
+                            Aus unserem Lager in 1070 Wien packen wir jede Bestellung persönlich – inklusive deiner Mr. Badger Stempelkarte und klimafreundlichem Versand in ganz Österreich.
+                        </p>
+                    </div>
+
+                    <div onclick="setJourneyStep(4)" class="journey-step cursor-pointer p-5 rounded-2xl bg-transparent hover:bg-latte/5 border border-transparent transition-all">
+                        <span class="text-xs font-bold tracking-[0.2em] text-cream/70 uppercase">05 · Dein Moment</span>
+                        <h3 class="font-serif text-2xl text-latte mt-1">In jedem Schluck Dolce Vita</h3>
+                        <p class="text-sm text-latte/75 mt-2 leading-relaxed">
+                            Knopf drücken, den Duft genießen und für einen Augenblick die italienische Kaffeebar nach Hause holen. Ob kräftiger Espresso am Morgen oder samtiger Cappuccino am Nachmittag.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STEMPELKARTE FEATURE (Direct from Brand Guideline Booklet Page 23)    -->
+    <!-- ===================================================================== -->
+    <section id="stempelkarte" class="py-20 lg:py-24 bg-latte">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-cream/60 border border-cream rounded-3xl p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-6 space-y-5">
+                    <span class="text-burgundy text-xs font-bold uppercase tracking-[0.2em]">Mr. Badger Treueprogramm</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-coffee leading-tight">
+                        Unsere <span class="font-script text-burgundy text-5xl sm:text-6xl">Stempelkarte.</span>
+                    </h2>
+                    <p class="text-sm sm:text-base text-coffee/80 leading-relaxed">
+                        Guter Kaffee verdient eine echte Beziehung. Bei jeder Bestellung sammelst du automatisch Mr. Badger Stempel – deine <strong>10. Kapsel-Box geht auf uns!</strong>
+                    </p>
+                    <div class="flex items-center gap-4 pt-2">
+                        <img src="assets/keyvisuals/badger-04-coffee.svg" alt="Mr. Badger Illustration" class="w-16 h-16 object-contain">
+                        <p class="text-xs text-coffee/75 leading-relaxed">
+                            Im <strong>Genuss-Vorrat</strong> starten wir deine Stempelkarte direkt mit <strong>3 Gratis-Stempeln</strong>!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visual Stempelkarte matching Brand Guide Page 23 -->
+                <div class="lg:col-span-6">
+                    <div class="bg-latte rounded-2xl border-2 border-burgundy/80 p-6 sm:p-8 shadow-lg relative">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h3 class="font-serif text-2xl sm:text-3xl text-burgundy">Stempelkarte</h3>
+                                <p class="text-[11px] uppercase tracking-[0.18em] text-coffee/65 font-semibold">Italian Coffee Expert</p>
+                            </div>
+                            <img src="assets/logos/circle-burgundy.svg" alt="Mr. Badger Siegel" class="w-14 h-14 object-contain">
+                        </div>
+
+                        <div class="grid grid-cols-5 gap-3 sm:gap-4">
+                            <!-- 7 Stamped slots -->
+                            <div class="aspect-square rounded-full bg-cream/65 flex items-center justify-center p-2">
+                                <img src="assets/logos/logomark-burgundy.svg" alt="Stempel" class="w-full h-full object-contain">
+                            </div>
+                            <div class="aspect-square rounded-full bg-cream/65 flex items-center justify-center p-2">
+                                <img src="assets/logos/logomark-burgundy.svg" alt="Stempel" class="w-full h-full object-contain">
+                            </div>
+                            <div class="aspect-square rounded-full bg-cream/65 flex items-center justify-center p-2">
+                                <img src="assets/logos/logomark-burgundy.svg" alt="Stempel" class="w-full h-full object-contain">
+                            </div>
+                            <div class="aspect-square rounded-full bg-cream/65 flex items-center justify-center p-2">
+                                <img src="assets/logos/logomark-burgundy.svg" alt="Stempel" class="w-full h-full object-contain">
+                            </div>
+                            <div class="aspect-square rounded-full bg-cream/65 flex items-center justify-center p-2">
+                                <img src="assets/logos/logomark-burgundy.svg" alt="Stempel" class="w-full h-full object-contain">
+                            </div>
+                            <div class="aspect-square rounded-full bg-cream/65 flex items-center justify-center p-2">
+                                <img src="assets/logos/logomark-burgundy.svg" alt="Stempel" class="w-full h-full object-contain">
+                            </div>
+                            <div class="aspect-square rounded-full bg-cream/65 flex items-center justify-center p-2">
+                                <img src="assets/logos/logomark-burgundy.svg" alt="Stempel" class="w-full h-full object-contain">
+                            </div>
+                            <!-- 2 Open slots -->
+                            <div class="aspect-square rounded-full bg-white border border-dashed border-burgundy/40 flex items-center justify-center text-xs text-coffee/35 font-semibold">8</div>
+                            <div class="aspect-square rounded-full bg-white border border-dashed border-burgundy/40 flex items-center justify-center text-xs text-coffee/35 font-semibold">9</div>
+                            <!-- 10th Free Box -->
+                            <div class="aspect-square rounded-full bg-burgundy text-latte flex flex-col items-center justify-center text-center leading-tight p-1 shadow">
+                                <span class="text-[10px] sm:text-xs font-bold">1+1</span>
+                                <span class="text-[9px] uppercase tracking-wider text-cream">gratis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- COMPARISON & ROAST QUALITY PROOF (Olivadis Section 10)                -->
+    <!-- ===================================================================== -->
+    <section id="vergleich" class="py-20 lg:py-24 bg-cream">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-burgundy">Der direkte Vergleich</p>
+                <h2 class="font-serif text-4xl sm:text-5xl text-coffee">Wieso Mr. Badger die richtige Wahl ist</h2>
+            </div>
+
+            <!-- Comparison Table Card -->
+            <div class="bg-latte rounded-3xl p-5 sm:p-8 shadow-md border border-coffee/10 overflow-hidden">
+                <div class="grid grid-cols-12 items-center pb-6 border-b border-cream text-center relative">
+                    <div class="col-span-4 text-left text-xs uppercase tracking-wider font-bold text-coffee/60">Kriterium</div>
+                    <div class="col-span-4 flex flex-col items-center">
+                        <img src="assets/logos/logomark-burgundy.svg" alt="Mr. Badger" class="h-10 w-auto mb-1.5">
+                        <span class="font-serif text-lg sm:text-xl text-burgundy">Mr. Badger</span>
+                    </div>
+                    <div class="col-span-4 flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full bg-cream text-coffee/50 flex items-center justify-center mb-1.5">
+                            <i class="fa-solid fa-cart-shopping text-sm"></i>
+                        </div>
+                        <span class="font-serif text-lg sm:text-xl text-coffee/60">Supermarkt</span>
+                    </div>
+                </div>
+
+                <div class="divide-y divide-cream text-xs sm:text-sm">
+                    <div class="grid grid-cols-12 items-center py-4">
+                        <div class="col-span-4 font-bold uppercase tracking-wider text-[11px] text-coffee/75">Röstung</div>
+                        <div class="col-span-4 bg-white/80 rounded-xl p-3 text-center font-medium text-coffee flex flex-col items-center gap-1">
+                            <i class="fa-solid fa-circle-check text-burgundy text-base"></i>
+                            <span>18 Min. italienische Trommelröstung</span>
+                        </div>
+                        <div class="col-span-4 p-3 text-center text-coffee/60 flex flex-col items-center gap-1">
+                            <i class="fa-solid fa-circle-xmark text-coffee/35 text-base"></i>
+                            <span>Industrielle Blitzröstung</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 items-center py-4">
+                        <div class="col-span-4 font-bold uppercase tracking-wider text-[11px] text-coffee/75">Geschmack</div>
+                        <div class="col-span-4 bg-white/80 rounded-xl p-3 text-center font-medium text-coffee flex flex-col items-center gap-1">
+                            <i class="fa-solid fa-circle-check text-burgundy text-base"></i>
+                            <span>Vollmundig, schokoladig, null bitter</span>
+                        </div>
+                        <div class="col-span-4 p-3 text-center text-coffee/60 flex flex-col items-center gap-1">
+                            <i class="fa-solid fa-circle-xmark text-coffee/35 text-base"></i>
+                            <span>Oft flach oder verbrannt</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 items-center py-4">
+                        <div class="col-span-4 font-bold uppercase tracking-wider text-[11px] text-coffee/75">Frische</div>
+                        <div class="col-span-4 bg-white/80 rounded-xl p-3 text-center font-medium text-coffee flex flex-col items-center gap-1">
+                            <i class="fa-solid fa-circle-check text-burgundy text-base"></i>
+                            <span>Kleine Chargen, direkt aus Wien</span>
+                        </div>
+                        <div class="col-span-4 p-3 text-center text-coffee/60 flex flex-col items-center gap-1">
+                            <i class="fa-solid fa-circle-xmark text-coffee/35 text-base"></i>
+                            <span>Monatelange Lagerhaltung</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-12 items-center py-4">
+                        <div class="col-span-4 font-bold uppercase tracking-wider text-[11px] text-coffee/75">Treuevorteil</div>
+                        <div class="col-span-4 bg-white/80 rounded-xl p-3 text-center font-medium text-coffee flex flex-col items-center gap-1">
+                            <i class="fa-solid fa-circle-check text-burgundy text-base"></i>
+                            <span>Stempelkarte: 10. Box gratis</span>
+                        </div>
+                        <div class="col-span-4 p-3 text-center text-coffee/60 flex flex-col items-center gap-1">
+                            <i class="fa-solid fa-circle-xmark text-coffee/35 text-base"></i>
+                            <span>Kein Treuebonus</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quantitative Proof Card (Olivadis Acidity Card adapted for Roast Time & Quality) -->
+            <div class="bg-burgundy text-latte rounded-3xl p-7 sm:p-10 shadow-xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-7 space-y-5">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-cream">Röstzeit macht den Unterschied</span>
+                    <h3 class="font-serif text-3xl sm:text-4xl text-latte leading-tight">
+                        Je schonender geröstet, desto bekömmlicher der Espresso.
+                    </h3>
+                    <p class="text-sm text-latte/80 leading-relaxed">
+                        Durch die langsame Trommelröstung bauen sich unerwünschte Chlorogensäuren ab — für einen samtigen, magenfreundlichen Espresso mit dichter Haselnuss-Crema.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-latte">Mr. Badger Trommelröstung</span>
+                                <span class="text-cream font-bold">18 Minuten · 205 °C</span>
+                            </div>
+                            <div class="w-full h-3 bg-coffee/40 rounded-full overflow-hidden">
+                                <div class="h-full bg-cream rounded-full" style="width: 92%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1.5 text-latte/75">
+                                <span>Industrielle Heißluftröstung</span>
+                                <span>2–3 Minuten · 500 °C</span>
+                            </div>
+                            <div class="w-full h-3 bg-coffee/40 rounded-full overflow-hidden">
+                                <div class="h-full bg-latte/35 rounded-full" style="width: 18%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-5 bg-coffee/45 border border-cream/20 rounded-2xl p-6 text-center space-y-4">
+                    <img src="assets/logos/circle-cream.svg" alt="Mr. Badger Qualitätssiegel" class="w-28 h-28 mx-auto object-contain">
+                    <div>
+                        <p class="font-serif text-xl text-latte">100% Qualitätsgarantie</p>
+                        <p class="text-xs text-cream/85 mt-1 leading-relaxed">
+                            Gebraut mit Leidenschaft. Geprüfte Kompatibilität mit allen gängigen Nespresso® Original Maschinen.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FAQ ACCORDION (Olivadis Section 11 on Coffee Bean Brown)              -->
+    <!-- ===================================================================== -->
+    <section id="faq" class="py-20 lg:py-24 bg-coffee text-latte">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 space-y-3">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-cream">Noch Fragen?</p>
+                <h2 class="font-serif text-4xl sm:text-5xl text-latte">Häufig gestellte Fragen</h2>
+                <p class="text-sm text-latte/75">
+                    Du erreichst uns jederzeit persönlich unter
+                    <a href="mailto:office@mr-badger.com" class="text-cream underline underline-offset-4 hover:text-latte">office@mr-badger.com</a>
+                    oder telefonisch unter <a href="tel:+436508891779" class="text-cream underline underline-offset-4 hover:text-latte">+43 650 8891779</a>.
+                </p>
+            </div>
+
+            <div class="space-y-3.5" id="faq-list">
+                <!-- FAQ 1 (Open by default) -->
+                <div class="faq-item open bg-latte text-coffee rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base">
+                        <span>Mit welchen Maschinen sind die Mr. Badger Kapseln kompatibel?</span>
+                        <span class="faq-icon w-7 h-7 rounded-full bg-cream text-burgundy flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-minus"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="px-6 pb-5 text-sm text-coffee/80 leading-relaxed">
+                            Unsere Kapseln sind zu 100% kompatibel mit allen gängigen <strong>Nespresso® Original</strong> Maschinen (z. B. Pixie, Citiz, Essenza Mini, Lattissima, Creatista). Für Siebträger, Vollautomaten und Filter bieten wir außerdem unsere frisch gerösteten Partner-Bohnen an.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item bg-latte text-coffee rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base">
+                        <span>Wie schnell erfolgt der Versand aus Wien?</span>
+                        <span class="faq-icon w-7 h-7 rounded-full bg-cream text-burgundy flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="px-6 pb-5 text-sm text-coffee/80 leading-relaxed">
+                            Alle Bestellungen werden direkt aus unserem Lager in 1070 Wien versendet. Innerhalb Österreichs beträgt die Lieferzeit in der Regel <strong>1–3 Werktage</strong>. Ab einem Bestellwert von 49 € liefern wir versandkostenfrei.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item bg-latte text-coffee rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base">
+                        <span>Wie funktioniert die Mr. Badger Stempelkarte?</span>
+                        <span class="faq-icon w-7 h-7 rounded-full bg-cream text-burgundy flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="px-6 pb-5 text-sm text-coffee/80 leading-relaxed">
+                            Zu jeder Bestellung legen wir deine persönliche Stempelkarte bei (oder stempeln digital mit). Für jede gekaufte Kapsel-Box erhältst du einen Stempel – ist die Karte voll, schenken wir dir deine <strong>10. Box gratis</strong>!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item bg-latte text-coffee rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base">
+                        <span>Wo wird der Mr. Badger Kaffee geröstet?</span>
+                        <span class="faq-icon w-7 h-7 rounded-full bg-cream text-burgundy flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="px-6 pb-5 text-sm text-coffee/80 leading-relaxed">
+                            Unsere Kapsel-Röstungen entstehen in enger Zusammenarbeit mit traditionsreichen italienischen Röstmeistern nach klassischer Trommelröstung – kuratiert und versendet von unserem Team in Wien.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item bg-latte text-coffee rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base">
+                        <span>Kann ich Mr. Badger auch fürs Büro oder die Gastronomie bestellen?</span>
+                        <span class="faq-icon w-7 h-7 rounded-full bg-cream text-burgundy flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="px-6 pb-5 text-sm text-coffee/80 leading-relaxed">
+                            Sehr gerne! Für Büros, Studios und Partner in Wien bieten wir individuelle Monats-Vorratspakete zu Sonderkonditionen an. Schreib uns einfach an <strong>office@mr-badger.com</strong>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FINAL CONVERSION BANNER (Olivadis Section 12 — Primary Logo Cream)    -->
+    <!-- ===================================================================== -->
+    <section class="py-16 sm:py-20 bg-latte">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative rounded-3xl overflow-hidden bg-coffee text-latte px-6 py-16 sm:px-14 sm:py-20 text-center shadow-2xl">
+                <img src="assets/images/patryk-gauza-vs0tzSHVcac-unsplash.jpg" alt="Kaffeebohnen Hintergrund" class="absolute inset-0 w-full h-full object-cover opacity-25">
+                <div class="absolute inset-0 bg-gradient-to-b from-coffee/80 via-burgundy/75 to-coffee/90"></div>
+
+                <div class="relative z-10 max-w-xl mx-auto space-y-6">
+                    <!-- Official Primary Logo in Cream (for dark background per Brand Guide p.4) -->
+                    <img src="assets/logos/primary-cream.svg" alt="Mr. Badger Primary Logo Cream" class="h-24 sm:h-28 w-auto mx-auto">
+
+                    <h2 class="font-serif text-3xl sm:text-5xl text-latte leading-tight">
+                        Bereit für <span class="font-script text-cream text-4xl sm:text-6xl">Love at first sip?</span>
+                    </h2>
+
+                    <p class="text-sm sm:text-base text-latte/85 leading-relaxed">
+                        Hol dir echtes italienisches Barista-Gefühl nach Hause — frisch geröstet, direkt aus Wien geliefert.
+                    </p>
+
+                    <div class="pt-2">
+                        <a href="#genussvorrat" class="inline-flex items-center gap-3 bg-latte hover:bg-cream text-coffee font-semibold text-sm uppercase tracking-wider px-9 py-4 rounded-full shadow-lg transition-all">
+                            <span>Jetzt Vorrat sichern</span>
+                            <i class="fa-solid fa-arrow-right text-xs text-burgundy"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MINIMAL CLEAN FOOTER (Coffee Bean Brown + Official Cream Long Logo)   -->
+    <!-- ===================================================================== -->
+    <footer class="bg-coffee text-latte pt-14 pb-10 border-t border-cream/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-cream/15 items-start">
+                <div class="md:col-span-5 space-y-4">
+                    <img src="assets/logos/long-cream.svg" alt="Mr. Badger Italian Coffee Expert" class="h-12 w-auto">
+                    <p class="text-xs text-cream/75 leading-relaxed max-w-sm">
+                        Jede Kapsel birgt die Leidenschaft und Expertise italienischer Röstmeister – ein kleines Stück Bella Italia für zuhause.
+                    </p>
+                </div>
+
+                <div class="md:col-span-4 space-y-2 text-xs text-cream/80">
+                    <h4 class="font-serif text-base text-latte mb-2">Kontakt &amp; Wien Studio</h4>
+                    <p>Neubaugasse 42, 1070 Wien</p>
+                    <p>E-Mail: <a href="mailto:office@mr-badger.com" class="hover:text-latte underline underline-offset-2">office@mr-badger.com</a></p>
+                    <p>Tel: <a href="tel:+436508891779" class="hover:text-latte">+43 650 8891779</a></p>
+                </div>
+
+                <div class="md:col-span-3 space-y-2 text-xs text-cream/80">
+                    <h4 class="font-serif text-base text-latte mb-2">Folge uns</h4>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="#" class="w-9 h-9 rounded-full bg-latte/10 hover:bg-burgundy text-latte flex items-center justify-center transition" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-latte/10 hover:bg-burgundy text-latte flex items-center justify-center transition" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-cream/90">
+                <div class="flex flex-wrap items-center gap-5">
+                    <a href="#" class="hover:text-latte transition">Impressum</a>
+                    <a href="#" class="hover:text-latte transition">Datenschutz</a>
+                    <a href="#" class="hover:text-latte transition">AGB</a>
+                    <a href="#" class="hover:text-latte transition">Versand &amp; Widerruf</a>
+                </div>
+                <p>&copy; 2026 Mr. Badger — Italian Coffee Expert. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MOBILE MENU DRAWER                                                    -->
+    <!-- ===================================================================== -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-coffee/60 backdrop-blur-sm hidden lg:hidden">
+        <div class="bg-latte w-4/5 max-w-sm h-full p-6 flex flex-col justify-between shadow-2xl">
+            <div>
+                <div class="flex items-center justify-between pb-5 border-b border-cream">
+                    <img src="assets/logos/long-burgundy.svg" alt="Mr. Badger" class="h-10 w-auto">
+                    <button onclick="toggleMobileMenu()" class="text-coffee text-xl p-2" aria-label="Schließen">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <nav class="flex flex-col gap-5 mt-7 text-base font-medium text-coffee">
+                    <a href="#genussvorrat" onclick="toggleMobileMenu()" class="hover:text-burgundy">Genuss-Pakete</a>
+                    <a href="#shop" onclick="toggleMobileMenu()" class="hover:text-burgundy">Kollektion</a>
+                    <a href="#roestung" onclick="toggleMobileMenu()" class="hover:text-burgundy">Unsere Röstung</a>
+                    <a href="#stempelkarte" onclick="toggleMobileMenu()" class="hover:text-burgundy">Stempelkarte</a>
+                    <a href="#vergleich" onclick="toggleMobileMenu()" class="hover:text-burgundy">Warum Mr. Badger</a>
+                    <a href="#faq" onclick="toggleMobileMenu()" class="hover:text-burgundy">FAQ</a>
+                </nav>
+            </div>
+            <div class="border-t border-cream pt-5 space-y-2 text-xs text-coffee/75">
+                <p>Neubaugasse 42, 1070 Wien</p>
+                <p>office@mr-badger.com</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SEARCH MODAL                                                          -->
+    <!-- ===================================================================== -->
+    <div id="search-modal" class="fixed inset-0 z-50 bg-coffee/60 backdrop-blur-sm hidden items-start justify-center pt-24 px-4">
+        <div class="bg-latte w-full max-w-xl rounded-3xl p-6 shadow-2xl border border-cream">
+            <div class="flex items-center justify-between mb-4 border-b border-cream pb-3">
+                <h3 class="font-serif text-xl text-coffee">Suche nach Kapseln &amp; Bohnen</h3>
+                <button onclick="toggleSearch()" class="text-coffee/70 hover:text-burgundy text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-coffee/45"></i>
+                <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="Z. B. Espresso, Ristretto, Bio, Bohnen..." class="w-full bg-white border border-cream rounded-2xl pl-11 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy">
+            </div>
+            <div id="search-results" class="mt-4 space-y-2 max-h-64 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CART DRAWER (with Free Shipping Progress Bar)                         -->
+    <!-- ===================================================================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 bg-coffee/60 backdrop-blur-sm hidden justify-end">
+        <div class="bg-latte w-full max-w-md h-full shadow-2xl flex flex-col justify-between p-6">
+            <div class="flex flex-col flex-1 min-h-0">
+                <div class="flex items-center justify-between pb-4 border-b border-cream">
+                    <h3 class="font-serif text-2xl text-coffee">Dein Warenkorb</h3>
+                    <button onclick="toggleCartDrawer()" class="text-coffee/70 hover:text-burgundy text-xl p-2"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <!-- Free Shipping Bar -->
+                <div class="my-4 bg-cream/60 rounded-2xl p-3.5">
+                    <p id="shipping-status" class="text-xs font-medium text-coffee mb-2">Noch 49,00 € bis zum kostenlosen Versand!</p>
+                    <div class="w-full h-1.5 bg-latte rounded-full overflow-hidden">
+                        <div id="shipping-bar" class="h-full bg-burgundy rounded-full transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <div id="cart-items-container" class="space-y-3 flex-1 overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="border-t border-cream pt-4 space-y-4 mt-4">
+                <div class="flex justify-between items-center text-base font-bold text-coffee">
+                    <span>Gesamtsumme:</span>
+                    <span id="cart-total-price" class="font-serif text-2xl text-burgundy">0,00 €</span>
+                </div>
+                <button onclick="checkout()" class="w-full bg-burgundy hover:bg-coffee text-latte py-4 rounded-full font-semibold text-sm uppercase tracking-wider transition">
+                    Zur Kasse gehen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFICATION                                                    -->
+    <!-- ===================================================================== -->
+    <div id="toast" class="fixed bottom-6 left-6 z-40 bg-coffee text-latte px-5 py-3.5 rounded-2xl shadow-2xl border border-cream/20 transform translate-y-24 opacity-0 transition-all duration-300 flex items-center gap-3 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-cream text-base"></i>
+        <span id="toast-msg" class="text-xs sm:text-sm font-medium">Artikel hinzugefügt</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- APPLICATION LOGIC                                                     -->
+    <!-- ===================================================================== -->
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "Mr. Badger Espresso Classico",
+                category: "Kapseln",
+                price: 4.90,
+                rating: 4.9,
+                intensity: 8,
+                badge: "Bestseller",
+                img: "assets/images/kaboompics_small-cups-of-coffee-neutral-aesthetics-30421.jpg",
+                desc: "10 Nespresso®-kompatible Kapseln. Vollmundig, samtige Crema, feine Haselnuss-Note."
+            },
+            {
+                id: 2,
+                name: "Mr. Badger Ristretto Intenso",
+                category: "Kapseln",
+                price: 5.20,
+                rating: 4.9,
+                intensity: 10,
+                badge: "Kräftig",
+                img: "assets/images/snapbythree-my-g6e641CiHFQ-unsplash.jpg",
+                desc: "10 Kapseln mit dunkler italienischer Röstung und Noten von dunkler Schokolade."
+            },
+            {
+                id: 3,
+                name: "Vienna Blend Bio Kapseln",
+                category: "Kapseln",
+                price: 5.50,
+                rating: 5.0,
+                intensity: 6,
+                badge: "Bio",
+                img: "assets/images/zoe-EDNOk75yQiI-unsplash.jpg",
+                desc: "10 Bio-Kapseln, harmonisch mild & ausgewogen — ideal für Cappuccino & Lungo."
+            },
+            {
+                id: 4,
+                name: "Napoli Special Edition Bohnen",
+                category: "Partner",
+                price: 12.90,
+                rating: 4.9,
+                intensity: 9,
+                badge: "Partner",
+                img: "assets/images/patryk-gauza-vs0tzSHVcac-unsplash.jpg",
+                desc: "250 g ganze Bohnen aus neapolitanischer Partnerrösterei für Siebträger & Vollautomaten."
+            },
+            {
+                id: 5,
+                name: "Dolomiti Mountain Roast",
+                category: "Partner",
+                price: 13.50,
+                rating: 4.8,
+                intensity: 7,
+                badge: "Partner",
+                img: "assets/images/nathan-dumlao-wl5lJvJhkRM-unsplash.jpg",
+                desc: "250 g Hochland-Arabica, langsam trommelgeröstet für feine Frucht- & Karamellnoten."
+            },
+            {
+                id: 6,
+                name: "Mr. Badger Probier-Set Wien",
+                category: "Probier-Set",
+                price: 18.90,
+                rating: 5.0,
+                intensity: 8,
+                badge: "Spar-Set",
+                img: "assets/images/tabitha-turner-F0Wd4djYvSA-unsplash.jpg",
+                desc: "40 Kapseln (4 Sorten) zum Kennenlernen inklusive Mr. Badger Stempelkarte."
+            }
+        ];
+
+        const journeySteps = [
+            {
+                loc: "Norditalien",
+                count: "01 / 05",
+                label: "Schritt 01 · Auswahl",
+                title: "Handverlesene Rohbohnen",
+                img: "assets/images/patryk-gauza-vs0tzSHVcac-unsplash.jpg"
+            },
+            {
+                loc: "Traditionsrösterei",
+                count: "02 / 05",
+                label: "Schritt 02 · Röstung",
+                title: "18 Min. Trommelröstung",
+                img: "assets/images/adelin-preda-nNxVmsXTGLU-unsplash.jpg"
+            },
+            {
+                loc: "Aromaschutz",
+                count: "03 / 05",
+                label: "Schritt 03 · Kapselung",
+                title: "Frisch gemahlen & versiegelt",
+                img: "assets/images/kaboompics_small-cups-of-coffee-neutral-aesthetics-30421.jpg"
+            },
+            {
+                loc: "1070 Wien",
+                count: "04 / 05",
+                label: "Schritt 04 · Wien Studio",
+                title: "Persönlich für dich gepackt",
+                img: "assets/images/nathan-dumlao-71u2fOofI-U-unsplash.jpg"
+            },
+            {
+                loc: "Bei dir zuhause",
+                count: "05 / 05",
+                label: "Schritt 05 · Genuss",
+                title: "In jedem Schluck Dolce Vita",
+                img: "assets/images/snapbythree-my-g6e641CiHFQ-unsplash.jpg"
+            }
+        ];
+
+        let cart = [];
+
+        function formatEuro(val) {
+            return val.toFixed(2).replace('.', ',') + ' €';
+        }
+
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-cream flex flex-col justify-between group";
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-56 overflow-hidden bg-cream/30">
+                            <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 bg-latte/95 text-burgundy text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">${p.badge}</span>
+                            <span class="absolute top-4 right-4 bg-coffee/85 text-latte text-[11px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1">
+                                <i class="fa-solid fa-star text-cream text-[10px]"></i> ${p.rating.toFixed(1)}
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-burgundy font-bold mb-1.5">
+                                <span>${p.category}</span>
+                                <span class="text-coffee/60">Intensität ${p.intensity}/10</span>
+                            </div>
+                            <h3 class="font-serif text-2xl text-coffee leading-snug mb-2">${p.name}</h3>
+                            <p class="text-xs text-coffee/75 leading-relaxed">${p.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-4 border-t border-cream/70 flex items-center justify-between">
+                        <span class="font-serif text-2xl text-coffee">${formatEuro(p.price)}</span>
+                        <button onclick="addToCart('${p.name.replace(/'/g, "\\'")}', ${p.price})" class="bg-burgundy hover:bg-coffee text-latte px-5 py-2.5 rounded-full text-xs font-semibold transition flex items-center gap-2">
+                            <i class="fa-solid fa-plus text-[10px]"></i> In den Korb
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProducts(category, btnEl) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-burgundy', 'text-latte', 'shadow-sm');
+                btn.classList.add('text-coffee');
+            });
+            if (btnEl) {
+                btnEl.classList.add('bg-burgundy', 'text-latte', 'shadow-sm');
+                btnEl.classList.remove('text-coffee');
+            }
+            renderProducts(category);
+        }
+
+        function setBundleImage(btn, src) {
+            const mainImg = document.getElementById('bundle-main-img');
+            mainImg.src = src;
+            document.querySelectorAll('.bundle-thumb').forEach(b => {
+                b.classList.remove('border-burgundy');
+                b.classList.add('border-transparent');
+            });
+            btn.classList.add('border-burgundy');
+            btn.classList.remove('border-transparent');
+        }
+
+        function setJourneyStep(idx) {
+            const step = journeySteps[idx];
+            document.getElementById('journey-img').src = step.img;
+            document.getElementById('journey-loc').innerHTML = `<i class="fa-solid fa-location-dot mr-1.5"></i>${step.loc}`;
+            document.getElementById('journey-count').innerText = step.count;
+            document.getElementById('journey-stage-label').innerText = step.label;
+            document.getElementById('journey-stage-title').innerText = step.title;
+
+            document.querySelectorAll('.journey-bar').forEach((bar, i) => {
+                bar.className = i <= idx
+                    ? 'journey-bar h-1.5 rounded-full bg-cream transition-all'
+                    : 'journey-bar h-1.5 rounded-full bg-cream/25 transition-all';
+            });
+
+            document.querySelectorAll('.journey-step').forEach((el, i) => {
+                if (i === idx) {
+                    el.classList.add('bg-latte/10', 'border-cream/25');
+                    el.classList.remove('bg-transparent', 'border-transparent');
+                } else {
+                    el.classList.remove('bg-latte/10', 'border-cream/25');
+                    el.classList.add('bg-transparent', 'border-transparent');
+                }
+            });
+        }
+
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(el => {
+                el.classList.remove('open');
+                el.querySelector('.faq-icon').innerHTML = '<i class="fa-solid fa-plus"></i>';
+            });
+            if (!isOpen) {
+                item.classList.add('open');
+                item.querySelector('.faq-icon').innerHTML = '<i class="fa-solid fa-minus"></i>';
+            }
+        }
+
+        function addToCart(name, price) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`„${name}“ in den Warenkorb gelegt.`);
+        }
+
+        function updateQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalPriceEl = document.getElementById('cart-total-price');
+            const shipStatus = document.getElementById('shipping-status');
+            const shipBar = document.getElementById('shipping-bar');
+
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            badge.innerText = count;
+            container.innerHTML = '';
+            let totalSum = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="text-center text-sm text-coffee/60 py-10">Dein Warenkorb ist noch leer.</p>`;
+            } else {
+                cart.forEach((item, index) => {
+                    totalSum += item.price * item.qty;
+                    const div = document.createElement('div');
+                    div.className = "flex items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-cream";
+                    div.innerHTML = `
+                        <div class="min-w-0">
+                            <h4 class="font-serif text-base text-coffee truncate">${item.name}</h4>
+                            <p class="text-xs text-coffee/65">${formatEuro(item.price)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="updateQty(${index}, -1)" class="w-7 h-7 rounded-full bg-cream/70 hover:bg-burgundy hover:text-latte text-coffee text-xs transition">−</button>
+                            <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                            <button onclick="updateQty(${index}, 1)" class="w-7 h-7 rounded-full bg-cream/70 hover:bg-burgundy hover:text-latte text-coffee text-xs transition">+</button>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+            }
+
+            totalPriceEl.innerText = formatEuro(totalSum);
+
+            const threshold = 49;
+            const pct = Math.min(100, (totalSum / threshold) * 100);
+            shipBar.style.width = pct + '%';
+            if (totalSum >= threshold) {
+                shipStatus.innerHTML = `<span class="text-burgundy font-bold"><i class="fa-solid fa-check mr-1"></i> Kostenloser Versand in Österreich freigeschaltet!</span>`;
+            } else {
+                shipStatus.innerText = `Noch ${formatEuro(threshold - totalSum)} bis zum kostenlosen Versand!`;
+            }
+        }
+
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+            drawer.classList.toggle('flex');
+        }
+
+        function toggleSearch() {
+            const modal = document.getElementById('search-modal');
+            modal.classList.toggle('hidden');
+            modal.classList.toggle('flex');
+            if (!modal.classList.contains('hidden')) {
+                document.getElementById('search-input').focus();
+            }
+        }
+
+        function handleSearch(query) {
+            const res = document.getElementById('search-results');
+            const q = query.trim().toLowerCase();
+            if (!q) {
+                res.innerHTML = '';
+                return;
+            }
+            const matches = products.filter(p =>
+                p.name.toLowerCase().includes(q) ||
+                p.desc.toLowerCase().includes(q) ||
+                p.category.toLowerCase().includes(q)
+            );
+            if (matches.length === 0) {
+                res.innerHTML = `<p class="text-xs text-coffee/60 py-2">Keine Ergebnisse für „${query}“.</p>`;
+                return;
+            }
+            res.innerHTML = matches.map(p => `
+                <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-cream">
+                    <div>
+                        <p class="font-serif text-base text-coffee">${p.name}</p>
+                        <p class="text-xs text-coffee/65">${formatEuro(p.price)} · ${p.category}</p>
+                    </div>
+                    <button onclick="addToCart('${p.name.replace(/'/g, "\\'")}', ${p.price}); toggleSearch();" class="bg-burgundy text-latte text-xs font-semibold px-3.5 py-1.5 rounded-full">Hinzufügen</button>
+                </div>
+            `).join('');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Dein Warenkorb ist noch leer.');
+                return;
+            }
+            alert('Vielen Dank für deine Bestellung bei Mr. Badger in Wien! Deine Stempelkarte ist bereits im Paket.');
+            cart = [];
+            updateCartUI();
+            toggleCartDrawer();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all');
+            updateCartUI();
+            setTimeout(() => {
+                const bar = document.getElementById('batch-progress');
+                const pct = document.getElementById('batch-pct');
+                if (bar && pct) {
+                    bar.style.width = '87%';
+                    pct.innerText = '87% vergriffen';
+                }
+            }, 1400);
+        });
+    </script>
+</body>
+</html>
