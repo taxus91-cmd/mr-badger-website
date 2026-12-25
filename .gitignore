@@ -2,3 +2,7 @@
 Thumbs.db
 wetransfer_mr-badger_brand-guide-logokit-zip_2024-12-10_1153/
 *.zip
+.agent/
+.agents/
+.impeccable/
+node_modules/
