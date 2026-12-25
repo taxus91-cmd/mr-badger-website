@@ -173,6 +173,9 @@ button, [role="button"] {
     .hover-text-latte:hover {
         color: var(--latte);
     }
+    .hover-text-coffee:hover {
+        color: var(--coffee);
+    }
     .hover-border-burgundy:hover {
         border-color: var(--burgundy);
     }
