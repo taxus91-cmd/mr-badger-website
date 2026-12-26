@@ -252,6 +252,58 @@ button, [role="button"] {
     transform: translateY(0);
 }
 
+/* Smooth Image Crossfade (Bundle Gallery & Roasting Journey) */
+.img-swap-target {
+    transition: opacity 200ms var(--ease-out), filter 200ms var(--ease-out);
+}
+.img-swap-target.img-swap-out {
+    opacity: 0;
+    filter: blur(2px);
+}
+
+/* Checkout Success Entrance (Delight Tier — Rare) */
+.checkout-success-card {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
+}
+@starting-style {
+    .checkout-success-card {
+        opacity: 0;
+        transform: scale(0.95) translateY(6px);
+    }
+}
+.checkout-check-badge {
+    transform: scale(1);
+    transition: transform 220ms var(--ease-out) 60ms;
+}
+@starting-style {
+    .checkout-check-badge {
+        transform: scale(0.9);
+    }
+}
+
+/* Filtered Product Card Entrance (Non-uniform stagger, never blocks clicks) */
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.card-enter {
+    animation: cardEnter 200ms var(--ease-out) both;
+}
+.card-enter:nth-child(1) { animation-delay: 0ms; }
+.card-enter:nth-child(2) { animation-delay: 35ms; }
+.card-enter:nth-child(3) { animation-delay: 65ms; }
+.card-enter:nth-child(4) { animation-delay: 90ms; }
+.card-enter:nth-child(5) { animation-delay: 110ms; }
+.card-enter:nth-child(6) { animation-delay: 125ms; }
+
 /* Smooth FAQ Accordion */
 .faq-answer {
     display: grid;
@@ -289,5 +341,24 @@ button, [role="button"] {
     }
     .faq-answer {
         transition: none;
+    }
+    .img-swap-target {
+        transition: opacity 150ms ease;
+    }
+    .img-swap-target.img-swap-out {
+        filter: none;
+    }
+    .checkout-success-card,
+    .checkout-check-badge {
+        transform: none;
+        transition: opacity 150ms ease;
+    }
+    @keyframes cardEnterReduced {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    .card-enter {
+        animation: cardEnterReduced 150ms ease both;
+        animation-delay: 0ms !important;
     }
 }
